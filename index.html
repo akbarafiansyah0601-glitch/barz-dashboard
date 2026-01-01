@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Owner</title>
+
+<style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{
+  margin:0;
+  background:#0b0b0b;
+  color:#fff;
+}
+
+/* ===== HEADER ===== */
+.header{
+  padding:16px;
+  font-size:20px;
+  font-weight:bold;
+  background:#000;
+  border-bottom:1px solid #222;
+}
+
+/* ===== CONTENT ===== */
+.content{
+  padding:16px;
+  padding-bottom:90px;
+}
+
+.card{
+  background:linear-gradient(135deg,#b30000,#6a0000);
+  border-radius:18px;
+  padding:16px;
+  margin-bottom:16px;
+  box-shadow:0 0 20px #b3000044;
+}
+
+.card.dark{
+  background:#141414;
+  border:1px solid #2a0000;
+}
+
+.title{
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+/* account info */
+.info{
+  display:flex;
+  justify-content:space-between;
+  padding:10px;
+  background:#1a1a1a;
+  border-radius:12px;
+  margin-bottom:10px;
+}
+
+.badge{
+  color:#ff4d4d;
+  font-weight:bold;
+}
+
+/* input */
+input,select{
+  width:100%;
+  padding:12px;
+  margin-bottom:12px;
+  border-radius:14px;
+  border:1px solid #7a0000;
+  background:#0f0f0f;
+  color:#fff;
+}
+
+button{
+  width:100%;
+  padding:13px;
+  border:none;
+  border-radius:16px;
+  background:linear-gradient(90deg,#ff2a2a,#b30000);
+  color:#fff;
+  font-weight:bold;
+}
+
+.status{
+  margin-top:10px;
+  text-align:center;
+  color:#00ff99;
+  display:none;
+}
+
+/* ===== BOTTOM NAV ===== */
+.nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:#000;
+  display:flex;
+  border-top:1px solid #222;
+}
+
+.nav button{
+  flex:1;
+  background:none;
+  color:#aaa;
+  border:none;
+  padding:12px;
+}
+
+.nav button.active{
+  color:#ff2a2a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">BARZ DASHBOARD</div>
+
+<!-- HOME -->
+<div class="content" id="home">
+  <div class="card">
+    <div class="title">Welcome Back</div>
+    <div>Dashboard</div>
+  </div>
+
+  <div class="card dark">
+    <div class="title">ACCOUNT INFO</div>
+
+    <div class="info">
+      <span>Username</span>
+      <span>Kakah</span>
+    </div>
+
+    <div class="info">
+      <span>Role</span>
+      <span class="badge">OWNER</span>
+    </div>
+
+    <div class="info">
+      <span>Online</span>
+      <span>0</span>
+    </div>
+
+    <div class="info">
+      <span>Connections</span>
+      <span>0</span>
+    </div>
+  </div>
+</div>
+
+<!-- WHATSAPP -->
+<div class="content" id="whatsapp" style="display:none">
+  <div class="card dark">
+    <div class="title">BUG WHATSAPP</div>
+
+    <input type="text" placeholder="Masukan No Target">
+
+    <select>
+      <option disabled selected>Menu Bug</option>
+      <option>CRASH UI</option>
+      <option>DELAY HARD</option>
+      <option>BLANK HARD</option>
+      <option>FORCLOSE</option>
+      <option>INVIS</option>
+    </select>
+
+    <button onclick="sendBug()">SEND BUG</button>
+    <div class="status" id="status">SUCCES BUG ✅</div>
+  </div>
+</div>
+
+<!-- TOOLS -->
+<div class="content" id="tools" style="display:none">
+  <!-- kosong sesuai permintaan -->
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="active" onclick="openTab('home',this)">HOME</button>
+  <button onclick="openTab('whatsapp',this)">WHATSAPP</button>
+  <button onclick="openTab('tools',this)">TOOLS</button>
+</div>
+
+<script>
+function openTab(tab,el){
+  document.getElementById('home').style.display='none';
+  document.getElementById('whatsapp').style.display='none';
+  document.getElementById('tools').style.display='none';
+  document.getElementById(tab).style.display='block';
+
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function sendBug(){
+  document.getElementById('status').style.display='block';
+}
+</script>
+
+</body>
+  </html>
